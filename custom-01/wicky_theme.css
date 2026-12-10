@@ -1,0 +1,132 @@
+/*Remove margin in web page stack*/
+#webpage-stack {
+  margin: 0 !important;
+}
+
+/*Remove glow in active tab icon*/
+.tab.active .tab-header .favicon {
+  filter: none !important;
+}
+
+/*Do not hide icon in tab (audio)*/
+.tab * .favicon {
+  transform: scale(1) !important;
+}
+
+.tab * .tab-audio {
+  display: none !important;
+}
+
+/*Pulse ring from favicon when audio is playing*/
+.tab.audio-on .favicon {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.tab.audio-on .favicon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  animation: favicon-pulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes favicon-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.tab.audio-on {
+  overflow: hidden;
+  position: relative;
+}
+
+.tab.audio-on::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 179, 255, 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  transform: translateX(-50%);
+  animation: tab-gradient 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes tab-gradient {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.audio-stars-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.audio-star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  pointer-events: none;
+  animation: audio-star-twinkle 1.8s ease-in-out forwards;
+}
+
+.audio-star--sparkle {
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(
+    50% 0%,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0% 50%,
+    38% 38%
+  );
+}
+
+@keyframes audio-star-twinkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(calc(var(--star-dx, 0px) * 0.35), calc(var(--star-dy, -6px) * 0.35)) scale(1);
+  }
+  70% {
+    opacity: 0.75;
+    transform: translate(calc(var(--star-dx, 0px) * 0.75), calc(var(--star-dy, -6px) * 0.75)) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--star-dx, 0px), var(--star-dy, -6px)) scale(0.2);
+  }
+}
