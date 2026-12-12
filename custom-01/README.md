@@ -1,0 +1,1 @@
+Forest image sourced from https://pixabay.com/photos/common-nettle-green-leaves-9955222/  

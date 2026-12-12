@@ -1,14 +1,30 @@
-/*Remove margin in web page stack*/
+/* Theme color variables */
+#browser {
+  --tab-active-border-color: #ff0000;
+  --audio-pulse-color: rgba(255, 255, 255, 0.85);
+  --audio-gradient-color: rgba(0 255 149 / 0.3);
+  --audio-active-bg-color: var(--colorAccentBg);
+  --audio-star-color: #ffffff;
+  --audio-star-glow-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Remove margin around webpage stack */
 #webpage-stack {
   margin: 0 !important;
 }
 
-/*Remove glow in active tab icon*/
+/* Active tab bottom border */
+.tab.active {
+  border-bottom: 3px solid var(--colorHighlightBg) !important;
+  background-color: color-mix(in srgb, var(--colorHighlightBg) 35%, #000000) !important;
+}
+
+/* Remove glow on active tab favicon */
 .tab.active .tab-header .favicon {
   filter: none !important;
 }
 
-/*Do not hide icon in tab (audio)*/
+/* Keep tab favicon visible and hide default audio icon */
 .tab * .favicon {
   transform: scale(1) !important;
 }
@@ -17,7 +33,7 @@
   display: none !important;
 }
 
-/*Pulse ring from favicon when audio is playing*/
+/* Pulse ring on favicon while audio is playing */
 .tab.audio-on .favicon {
   position: relative !important;
   overflow: visible !important;
@@ -29,7 +45,7 @@
   inset: 0;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--audio-pulse-color);
   animation: favicon-pulse 1.8s ease-out infinite;
   pointer-events: none;
 }
@@ -37,7 +53,7 @@
 @keyframes favicon-pulse {
   0% {
     transform: scale(0.9);
-    opacity: 0.9;
+    opacity: 0.95;
   }
   100% {
     transform: scale(1.85);
@@ -45,6 +61,7 @@
   }
 }
 
+/* Animated gradient sweep on audio tabs */
 .tab.audio-on {
   overflow: hidden;
   position: relative;
@@ -62,21 +79,21 @@
   left: 0 !important;
   right: auto !important;
   bottom: auto !important;
-  width: 200% !important;
-  height: 100% !important;
+  width: 100% !important;
+  height: 200% !important;
   mask-image: none !important;
   contain: none !important;
   z-index: -1;
   background-image: linear-gradient(
-    90deg,
-    var(--colorAccentBg) 0%,
-    rgba(0 255 200 / 0.3) 40%,
-    rgba(0 255 200 / 0.3) 60%,
-    var(--colorAccentBg) 100%
+    0deg,
+    var(--audio-active-bg-color) 0%,
+    var(--audio-gradient-color) 40%,
+    var(--audio-gradient-color) 60%,
+    var(--audio-active-bg-color) 100%
   ) !important;
-  background-size: 50% 100% !important;
-  background-repeat: repeat-x !important;
-  transform: translateX(-50%);
+  background-size: 100% 50% !important;
+  background-repeat: repeat-y !important;
+  transform: translateY(0%);
   animation: tab-gradient 3s linear infinite !important;
 }
 
@@ -85,31 +102,32 @@
   position: absolute;
   top: 0;
   left: 0;
-  height: 100%;
-  width: 200%;
+  width: 100%;
+  height: 200%;
   background: linear-gradient(
-    90deg,
+    0deg,
     transparent 0%,
-    rgba(0 255 200 / 0.3) 40%,
-    rgba(0 255 200 / 0.3) 60%,
+    var(--audio-gradient-color) 40%,
+    var(--audio-gradient-color) 60%,
     transparent 100%
   );
-  background-size: 50% 100%;
-  background-repeat: repeat-x;
-  transform: translateX(-50%);
+  background-size: 100% 50%;
+  background-repeat: repeat-y;
+  transform: translateY(0%);
   animation: tab-gradient 3s linear infinite;
   pointer-events: none;
 }
 
 @keyframes tab-gradient {
   0% {
-    transform: translateX(-50%);
+    transform: translateY(0%);
   }
   100% {
-    transform: translateX(0%);
+    transform: translateY(-50%);
   }
 }
 
+/* Twinkling star particles on audio tabs */
 .audio-stars-layer {
   position: absolute;
   inset: 0;
@@ -120,9 +138,9 @@
 
 .audio-star {
   position: absolute;
-  background: #ffffff;
+  background: var(--audio-star-color);
   border-radius: 50%;
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 4px var(--audio-star-glow-color);
   opacity: 0;
   pointer-events: none;
   animation: audio-star-twinkle 1.8s ease-in-out forwards;
